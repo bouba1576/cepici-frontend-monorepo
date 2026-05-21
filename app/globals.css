@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #effaf1;
+  --color-brand-100: #d7f4dc;
+  --color-brand-200: #b1e9bd;
+  --color-brand-300: #7fd793;
+  --color-brand-400: #4cc26a;
+  --color-brand-500: #1da538;
+  --color-brand-600: #0e8e2c;
+  --color-brand-700: #0a7128;
+  --color-brand-800: #0a5a23;
+  --color-brand-900: #08471d;
+  --color-brand-950: #022a0f;
+
+  --color-lime-400: #a3d83a;
+  --color-lime-500: #82bb25;
+  --color-lime-600: #6a9c1c;
+
+  --color-accent-50: #fff7eb;
+  --color-accent-100: #ffeac9;
+  --color-accent-200: #ffd28e;
+  --color-accent-300: #ffb554;
+  --color-accent-400: #fc9a25;
+  --color-accent-500: #f28d00;
+  --color-accent-600: #d97a00;
+  --color-accent-700: #b25e00;
+
+  --color-ink-50: #f6f7fb;
+  --color-ink-100: #eef0f5;
+  --color-ink-200: #dde0ea;
+  --color-ink-300: #c1c6d4;
+  --color-ink-400: #9aa2b8;
+  --color-ink-500: #737d98;
+  --color-ink-600: #535d7e;
+  --color-ink-700: #374166;
+  --color-ink-800: #232f56;
+  --color-ink-900: #1d284b;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --shadow-card: 0 1px 2px rgba(29, 40, 75, 0.05), 0 1px 1px rgba(29, 40, 75, 0.04);
+  --shadow-pop: 0 12px 32px -8px rgba(10, 113, 40, 0.18), 0 4px 12px -4px rgba(29, 40, 75, 0.08);
+}
+
+html,
+body {
+  background: #f6f8fc;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.22s ease-out forwards;
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.6;
+  }
+}
+.pulse-dot {
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -800px 0;
+  }
+  100% {
+    background-position: 800px 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(90deg, #eef1f7 0%, #f6f8fc 50%, #eef1f7 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+.ph-stripes {
+  background-image: repeating-linear-gradient(45deg, #e7ecf5 0 8px, #f3f5fa 8px 16px);
+}
+.ph-stripes-dark {
+  background-image: repeating-linear-gradient(45deg, #d9e0ed 0 8px, #e7ecf5 8px 16px);
+}

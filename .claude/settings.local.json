@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"C:\\\\Users\\\\Aboubacar FOFANA\\\\Downloads\\\\ELicence.zip\" 2>&1 | head -5)",
+      "Bash(ls \"C:/Users/Aboubacar FOFANA/Downloads/ELicence.zip\" 2>&1 || echo \"File not found at this path\")",
+      "Bash(mkdir -p \"C:/Users/Aboubacar FOFANA/source/repos/cepici-frontend-monorepo/.prototype-extract\")",
+      "Bash(powershell -Command \"Expand-Archive -Path 'C:/Users/Aboubacar FOFANA/Downloads/ELicence.zip' -DestinationPath . -Force\")",
+      "Bash(mkdir -p \"C:/Users/Aboubacar FOFANA/source/repos/cepici-frontend-monorepo/public/assets\" && cp \"C:/Users/Aboubacar FOFANA/source/repos/cepici-frontend-monorepo/.prototype-extract/assets/\"* \"C:/Users/Aboubacar FOFANA/source/repos/cepici-frontend-monorepo/public/assets/\" && ls \"C:/Users/Aboubacar FOFANA/source/repos/cepici-frontend-monorepo/public/assets/\")",
+      "Bash(npm install *)"
+    ]
+  }
+}

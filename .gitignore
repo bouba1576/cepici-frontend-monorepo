@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env.local
+.env*.local
+*.log
+.vercel
+.DS_Store
+.prototype-extract
+bash.exe.stackdump
