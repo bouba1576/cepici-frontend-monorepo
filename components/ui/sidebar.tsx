@@ -88,7 +88,7 @@ export function Sidebar({
           }
           const Icon = item.icon ? Icons[item.icon] : null;
           const active = currentPath === item.path;
-          const href = item.href || item.path;
+          const href = item.href ?? item.path ?? "#";
           return (
             <Link
               key={item.path}

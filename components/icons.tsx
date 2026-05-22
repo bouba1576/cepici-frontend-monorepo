@@ -1,6 +1,6 @@
 import type { ReactNode, SVGProps } from "react";
 
-export type IconProps = SVGProps<SVGSVGElement> & {
+export type IconProps = Omit<SVGProps<SVGSVGElement>, "stroke"> & {
   size?: number;
   stroke?: number;
 };
