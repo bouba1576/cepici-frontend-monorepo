@@ -44,7 +44,9 @@ export default function ReferentielPage() {
             <Button variant="secondary" icon={Icons.Download}>
               Exporter CSV
             </Button>
-            <Button icon={Icons.Plus}>Nouvelle licence</Button>
+            <Link href="/admin/referentiel/new">
+              <Button icon={Icons.Plus}>Nouvelle licence</Button>
+            </Link>
           </>
         }
       />
@@ -128,10 +130,20 @@ export default function ReferentielPage() {
             {filtered.map((l) => (
               <tr key={l.id} className="hover:bg-brand-50/30">
                 <td className="px-4 py-3.5 font-mono text-xs font-semibold text-ink-800">
-                  {l.code}
+                  <Link
+                    href={`/admin/referentiel/${l.id}`}
+                    className="hover:text-brand-700"
+                  >
+                    {l.code}
+                  </Link>
                 </td>
                 <td className="px-4 py-3.5">
-                  <div className="font-medium text-ink-800">{l.libelle}</div>
+                  <Link
+                    href={`/admin/referentiel/${l.id}`}
+                    className="font-medium text-ink-800 hover:text-brand-700"
+                  >
+                    {l.libelle}
+                  </Link>
                 </td>
                 <td className="px-4 py-3.5">
                   <CategoryPill cat={l.category} />
@@ -150,15 +162,17 @@ export default function ReferentielPage() {
                 </td>
                 <td className="px-4 py-3.5 text-right">
                   <div className="flex items-center justify-end gap-1">
-                    <button
-                      type="button"
-                      className="h-7 w-7 rounded-md hover:bg-ink-100 text-ink-500"
+                    <Link
+                      href={`/admin/referentiel/${l.id}`}
+                      className="h-7 w-7 rounded-md hover:bg-ink-100 text-ink-500 flex items-center justify-center"
+                      title="Éditer la licence"
                     >
-                      <Icons.Edit size={13} className="mx-auto" />
-                    </button>
+                      <Icons.Edit size={13} />
+                    </Link>
                     <Link
                       href="/admin/workflow"
                       className="h-7 w-7 rounded-md hover:bg-ink-100 text-ink-500 flex items-center justify-center"
+                      title="Workflow associé"
                     >
                       <Icons.Workflow size={13} />
                     </Link>

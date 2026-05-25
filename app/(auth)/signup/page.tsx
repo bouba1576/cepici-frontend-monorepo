@@ -18,7 +18,7 @@ const ACCOUNT_TYPES: {
 }[] = [
   {
     id: "entreprise",
-    title: "Entreprise / Société",
+    title: "Personne Morale",
     desc: "SARL, SA, SAS, entreprise individuelle inscrite au RCCM ivoirien.",
     icon: Icons.Building,
     recommended: true,
@@ -31,7 +31,7 @@ const ACCOUNT_TYPES: {
   },
   {
     id: "diaspora",
-    title: "Investisseur de la diaspora",
+    title: "Investisseur étranger",
     desc: "Investisseur étranger ou ivoirien établi à l'étranger.",
     icon: Icons.Globe,
   },
@@ -255,10 +255,12 @@ export default function SignupPage() {
                   <h2 className="text-2xl font-bold text-ink-900 tracking-tight">
                     Vos informations
                   </h2>
-                  <p className="mt-1.5 text-sm text-ink-500">
-                    Nous récupérerons automatiquement vos données depuis le
-                    RCCM ivoirien.
-                  </p>
+                  {accountType === "entreprise" && (
+                    <p className="mt-1.5 text-sm text-ink-500">
+                      Nous récupérerons automatiquement vos données depuis le
+                      RCCM ivoirien.
+                    </p>
+                  )}
 
                   <div className="mt-6 space-y-4">
                     {accountType === "entreprise" && (

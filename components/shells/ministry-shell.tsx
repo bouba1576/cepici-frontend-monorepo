@@ -16,7 +16,6 @@ const nav: NavItem[] = [
   { path: "/ministry/fifo", label: "Dossiers à traiter", icon: "Inbox", badge: 12 },
   { path: "/ministry/validation", label: "Avis à émettre", icon: "ClipboardList" },
   { section: "Configuration" },
-  { path: "/ministry/workflow", label: "Workflow local", icon: "Workflow" },
   { path: "/ministry/users", label: "Agents du service", icon: "Users" },
 ];
 

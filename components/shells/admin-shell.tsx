@@ -17,9 +17,13 @@ const nav: NavItem[] = [
   { path: "/admin/validation", label: "Validations", icon: "ShieldCheck", badge: 4 },
   { path: "/admin/signature", label: "Signatures", icon: "PenTool", badge: 2 },
   { section: "Configuration" },
+  { path: "/admin/categories", label: "Catégories", icon: "Tag" },
   { path: "/admin/referentiel", label: "Référentiel licences", icon: "Layers" },
   { path: "/admin/workflow", label: "Workflows", icon: "Workflow" },
+  { section: "IAM & partenaires" },
   { path: "/admin/users", label: "Utilisateurs", icon: "Users" },
+  { path: "/admin/roles", label: "Rôles & permissions", icon: "ShieldCheck" },
+  { path: "/admin/ministries", label: "Ministères & API", icon: "Building" },
   { path: "/admin/audit", label: "Journal d'audit", icon: "ScrollText" },
 ];
 

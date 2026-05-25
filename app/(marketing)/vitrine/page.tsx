@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Button, CategoryPill } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { Icons, type IconComponent } from "@/components/icons";
 import { cx } from "@/lib/cx";
 import { SECTORS } from "@/lib/mock-data";
@@ -21,7 +21,6 @@ export default function VitrinePage() {
       <Categories />
       <Ministries />
       <News />
-      <Testimonials />
       <Faq openFaq={openFaq} setOpenFaq={setOpenFaq} />
       <Partners />
       <VitrinePreFooterCta />
@@ -899,95 +898,6 @@ function News() {
                 </a>
               </div>
             </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Testimonials() {
-  const items: {
-    who: string;
-    role: string;
-    quote: string;
-    cat: string;
-    color: "emerald" | "indigo" | "rose";
-  }[] = [
-    {
-      who: "Dr. AKA Yves-Marc",
-      role: "Pharmacien titulaire — AGROVALOR SARL",
-      quote:
-        "J'ai pu suivre mon dossier en temps réel et savoir exactement à quelle étape se trouvait l'instruction. Ma licence m'est parvenue en 42 jours au lieu des 60 jours habituels.",
-      cat: "D-Sys",
-      color: "rose",
-    },
-    {
-      who: "Fatou Coulibaly",
-      role: "Gérante — CHEZ FATOU",
-      quote:
-        "Le renouvellement automatique avec pré-remplissage m'a fait gagner des heures. Je n'ai eu qu'à ajouter le casier judiciaire et le certificat de salubrité.",
-      cat: "B",
-      color: "indigo",
-    },
-    {
-      who: "M. Kouamé N'Guessan",
-      role: "Directeur — LE BAOBAB SARL",
-      quote:
-        "Première demande, premier essai. Le wizard est très clair, l'assistance disponible, et le paiement en ligne sans accroc. 5 jours plus tard, j'avais ma licence en PDF.",
-      cat: "A",
-      color: "emerald",
-    },
-  ];
-
-  const colorMap: Record<string, string> = {
-    emerald: "bg-emerald-600",
-    indigo: "bg-indigo-600",
-    rose: "bg-rose-600",
-  };
-
-  return (
-    <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-12">
-          <div className="text-xs uppercase tracking-widest text-brand-700 font-bold mb-2">
-            Témoignages
-          </div>
-          <h2 className="text-4xl font-bold text-ink-900 tracking-tight">
-            Ils ont fait confiance à e.Licences.
-          </h2>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-5">
-          {items.map((t, i) => (
-            <div
-              key={i}
-              className="bg-white rounded-2xl border border-ink-200 p-7 relative hover:shadow-pop transition-shadow"
-            >
-              <div className="text-5xl text-brand-200 font-serif leading-none absolute top-3 right-5">
-                &ldquo;
-              </div>
-              <CategoryPill cat={t.cat} />
-              <p className="mt-4 text-ink-800 leading-relaxed">{t.quote}</p>
-              <div className="mt-6 pt-5 border-t border-ink-100 flex items-center gap-3">
-                <div
-                  className={cx(
-                    "h-10 w-10 rounded-full text-white flex items-center justify-center font-semibold text-sm",
-                    colorMap[t.color],
-                  )}
-                >
-                  {t.who
-                    .split(" ")
-                    .map((s) => s[0])
-                    .slice(0, 2)
-                    .join("")}
-                </div>
-                <div>
-                  <div className="font-semibold text-ink-900 text-sm">{t.who}</div>
-                  <div className="text-xs text-ink-500">{t.role}</div>
-                </div>
-              </div>
-            </div>
           ))}
         </div>
       </div>
